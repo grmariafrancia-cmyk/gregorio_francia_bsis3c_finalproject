@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Education Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-primary { background: #e3f2fd; color: #1976d2; }
+        .badge-success { background: #e8f5e9; color: #388e3c; }
+        .badge-warning { background: #fff3e0; color: #f57c00; }
+        .badge-info { background: #e0f2f1; color: #00796b; }
+
+        .course-item, .student-item, .class-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .virtual-classroom {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .video-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        .participants {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .participant {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .participant-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border-left: 4px solid #388e3c;
+        }
+
+        @media (max-width: 768px) {
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎓 EduPlatform</div>
+            <div class="user-info">
+                <div>
+                    <strong>John Instructor</strong>
+                    <p style="font-size: 12px; color: #666;">Administrator</p>
+                </div>
+                <div class="avatar">JI</div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('courses')">Course Management</button>
+            <button class="tab-btn" onclick="switchTab('students')">Student Tracker</button>
+            <button class="tab-btn" onclick="switchTab('classroom')">Virtual Classroom</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Active Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Avg. Completion</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Live Classes</div>
+                </div>
+            </div>
+
+            <div class="system-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Activity</h3>
+                    </div>
+                    <div class="course-item">
+                        <div class="item-info">
+                            <h4>Web Development 101</h4>
+                            <p>5 new enrollments today</p>
+                        </div>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <div class="course-item">
+                        <div class="item-info">
+                            <h4>Data Science Basics</h4>
+                            <p>Assignment due tomorrow</p>
+                        </div>
+                        <span class="badge badge-warning">Pending</span>
+                    </div>
+                    <div class="course-item">
+                        <div class="item-info">
+                            <h4>Mobile App Design</h4>
+                            <p>Class starting in 2 hours</p>
+                        </div>
+                        <span class="badge badge-info">Scheduled</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Upcoming Classes</h3>
+                    </div>
+                    <div class="class-item">
+                        <div class="item-info">
+                            <h4>Advanced JavaScript</h4>
+                            <p>Today at 2:00 PM - 3:30 PM</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAlert('Joining class...')">Join</button>
+                    </div>
+                    <div class="class-item">
+                        <div class="item-info">
+                            <h4>Python Programming</h4>
+                            <p>Today at 4:00 PM - 5:30 PM</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAlert('Joining class...')">Join</button>
+                    </div>
+                    <div class="class-item">
+                        <div class="item-info">
+                            <h4>Database Management</h4>
+                            <p>Tomorrow at 10:00 AM</p>
+                        </div>
+                        <button class="btn btn-secondary">Scheduled</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Management Tab -->
+        <div id="courses" class="tab-content">
+            <div class="alert alert-success" id="courseAlert">Course saved successfully!</div>
+            
+            <div class="card" style="margin-bottom: 25px;">
+                <div class="card-header">
+                    <h3 class="card-title">Create New Course</h3>
+                </div>
+                <form onsubmit="handleCourseSubmit(event)">
+                    <div class="form-group">
+                        <label>Course Title</label>
+                        <input type="text" placeholder="Enter course title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea rows="3" placeholder="Enter course description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select required>
+                            <option value="">Select category</option>
+                            <option value="web">Web Development</option>
+                            <option value="mobile">Mobile Development</option>
+                            <option value="data">Data Science</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (weeks)</label>
+                        <input type="number" placeholder="Enter duration" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Active Courses</h3>
+                    <span class="badge badge-primary">24 Total</span>
+                </div>
+                <div class="course-item">
+                    <div class="item-info">
+                        <h4>Web Development 101</h4>
+                        <p>156 students • 12 modules • 8 weeks</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Manage</button>
+                </div>
+                <div class="course-item">
+                    <div class="item-info">
+                        <h4>Data Science Fundamentals</h4>
+                        <p>203 students • 15 modules • 10 weeks</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Manage</button>
+                </div>
+                <div class="course-item">
+                    <div class="item-info">
+                        <h4>Mobile App Design</h4>
+                        <p>89 students • 10 modules • 6 weeks</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 67%"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Manage</button>
+                </div>
+                <div class="course-item">
+                    <div class="item-info">
+                        <h4>Advanced JavaScript</h4>
+                        <p>134 students • 14 modules • 8 weeks</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Manage</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Tracker Tab -->
+        <div id="students" class="tab-content">
+            <div class="system-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Student Performance</h3>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Web Development 101 • 92% completion</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Excellent</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Michael Chen</h4>
+                            <p>Data Science Basics • 78% completion</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <span class="badge badge-primary">Good</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Emily Davis</h4>
+                            <p>Mobile App Design • 45% completion</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <span class="badge badge-warning">Needs Help</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Submissions</h3>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Assignment: React Components</h4>
+                            <p>Submitted by Alex Kumar • 2 hours ago</p>
+                        </div>
+                        <button class="btn btn-primary">Review</button>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Project: E-commerce Site</h4>
+                            <p>Submitted by Lisa Wong • 5 hours ago</p>
+                        </div>
+                        <button class="btn btn-primary">Review</button>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Quiz: JavaScript Basics</h4>
+                            <p>Submitted by Tom Wilson • 1 day ago</p>
+                        </div>
+                        <button class="btn btn-primary">Review</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Attendance Overview</h3>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Web Development 101</h4>
+                            <p>145/156 students present (93%)</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 93%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Data Science Basics</h4>
+                            <p>189/203 students present (93%)</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 93%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="item-info">
+                            <h4>Mobile App Design</h4>
+                            <p>82/89 students present (92%)</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Virtual Classroom Tab -->
+        <div id="classroom" class="tab-content">
+            <div class="virtual-classroom">
+                <div class="card-header">
+                    <h3 class="card-title">Advanced JavaScript - Live Session</h3>
+                    <span class="badge badge-success">● LIVE</span>
+                </div>
+                
+                <div class="video-container">
+                    <h2 style="margin-bottom: 10px;">🎥 Video Stream Active</h2>
+                    <p>Instructor camera and screen sharing enabled</p>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" onclick="showAlert('Microphone toggled')" title="Microphone">🎤</button>
+                    <button class="control-btn" onclick="showAlert('Camera toggled')" title="Camera">📹</button>
+                    <button class="control-btn" onclick="showAlert('Screen sharing toggled')" title="Share Screen">🖥️</button>
+                    <button class="control-btn" onclick="showAlert('Chat opened')" title="Chat">💬</button>
+                    <button class="control-btn" onclick="showAlert('Hand raised')" title="Raise Hand">✋</button>
+                </div>
+
+                <div class="card-header" style="margin-top: 30px;">
+                    <h3 class="card-title">Participants (28)</h3>
+                </div>
+
+                <div class="participants">
+                    <div class="participant">
+                        <div class="participant-avatar">SJ</div>
+                        <strong style="font-size: 12px;">Sarah J.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">MC</div>
+                        <strong style="font-size: 12px;">Michael C.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">ED</div>
+                        <strong style="font-size: 12px;">Emily D.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">AK</div>
+                        <strong style="font-size: 12px;">Alex K.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">LW</div>
+                        <strong style="font-size: 12px;">Lisa W.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">TW</div>
+                        <strong style="font-size: 12px;">Tom W.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">JD</div>
+                        <strong style="font-size: 12px;">Jane D.</strong>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">RP</div>
+                        <strong style="font-size: 12px;">Ryan P.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function handleCourseSubmit(event) {
+            event.preventDefault();
+            showAlert('Course created successfully!');
+            event.target.reset();
+        }
+
+        function showAlert(message) {
+            const alert = document.getElementById('courseAlert');
+            if (alert) {
+                alert.textContent = message;
+                alert.classList.add('show');
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
